@@ -1,0 +1,20 @@
+[project]
+name = "agentsys-labs"
+version = "0.1.0"
+description = "Labs for the AI Agent Systems course: drills, the course project, and the lab runner"
+requires-python = ">=3.10"
+dependencies = []          # the runner itself is standard library only
+
+[project.optional-dependencies]
+# Added module by module as the labs need them.
+models = []
+
+[project.scripts]
+lab = "lab.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["lab"]

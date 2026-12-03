@@ -1,0 +1,7 @@
+From: mlee@northlinemfg.example
+Subject: Wrong lock nuts - LC-10440
+
+The lock nuts in LC-10440 are M10, not M12. All nine cases are wrong. We need a
+full refund, today please.
+
+Marcus Lee

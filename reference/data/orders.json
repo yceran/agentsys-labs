@@ -1,0 +1,12 @@
+{
+  "LC-10421": {"customer": "Priya Nair", "email": "priya@harborfab.example", "placed": "2026-11-03", "status": "delivered", "delivered": "2026-11-10",
+               "items": [{"sku": "HB-M8-40-ZN", "description": "Hex bolt M8 x 40, zinc, box of 100", "qty": 6, "unit_price": 18.40}], "total": 110.40},
+  "LC-10436": {"customer": "Tom Okafor", "email": "tom@okaforbuilds.example", "placed": "2026-11-18", "status": "shipped", "carrier": "FedEx", "tracking": "7731 2290 4418", "eta": "2026-12-04",
+               "items": [{"sku": "SS-M6-25-ST", "description": "Socket screw M6 x 25, steel, box of 200", "qty": 3, "unit_price": 31.75}], "total": 95.25},
+  "LC-10377": {"customer": "Elena Rossi", "email": "elena@rossimarine.example", "placed": "2026-09-22", "status": "delivered", "delivered": "2026-09-29",
+               "items": [{"sku": "FW-M10-BR", "description": "Flat washer M10, brass, box of 500", "qty": 4, "unit_price": 42.00}], "total": 168.00},
+  "LC-10440": {"customer": "Marcus Lee", "email": "mlee@northlinemfg.example", "placed": "2026-11-12", "status": "delivered", "delivered": "2026-11-19",
+               "items": [{"sku": "LN-M12-NY", "description": "Lock nut M12, nylon insert, case of 2,000", "qty": 9, "unit_price": 96.50}], "total": 868.50},
+  "LC-10452": {"customer": "Dana Whitfield", "email": "dana@whitfieldco.example", "placed": "2026-11-25", "status": "processing",
+               "items": [{"sku": "RV-M5-AL", "description": "Rivet M5, aluminium, box of 1,000", "qty": 2, "unit_price": 27.90}], "total": 55.80}
+}

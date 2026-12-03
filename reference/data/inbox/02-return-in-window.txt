@@ -1,0 +1,7 @@
+From: priya@harborfab.example
+Subject: Return - LC-10421
+
+We over-ordered the M8 hex bolts. Two boxes are still sealed. Can we send those
+two back?
+
+Thanks, Priya

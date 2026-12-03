@@ -1,0 +1,12 @@
+{
+  // Opens this repository as a ready-to-work browser workspace (GitHub Codespaces)
+  // or a local dev container. Same commands as on your own machine.
+  "name": "AI Agent Systems labs",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "hostRequirements": { "cpus": 2 },
+  "postCreateCommand": "python -m pip install --quiet anthropic google-genai && ([ -f .env ] || cp .env.example .env) && (python -m lab doctor || true)",
+  "customizations": {
+    "vscode": { "extensions": ["ms-python.python"] },
+    "codespaces": { "openFiles": ["README.md"] }
+  }
+}
