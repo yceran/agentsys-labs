@@ -19,7 +19,7 @@ Work in one of two places. The commands are the same in both.
 
 On your own machine:
 
-    git clone <this repo> && cd agentsys-labs
+    git clone https://github.com/yceran/agentsys-labs && cd agentsys-labs
     cp .env.example .env        # then add at least one way to reach a model
     python -m lab doctor        # tells you what is missing
 
