@@ -1,0 +1,4 @@
+From: a.nguyen@student.example
+Subject: Prerequisite waiver for DS 210
+
+Hi, I'd like to take DS 210 this term. I haven't taken DS 110 here, but I passed Intro to Programming in Python at Foothill Valley College last spring with an A. Can that count instead? Student ID 2041187. An Nguyen

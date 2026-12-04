@@ -54,6 +54,13 @@ a quiet wrong answer. Each readme ends with **Done when** (what you will see) an
 
 Upload the report `lab check` writes on the lesson page to get feedback.
 
+## Your own problem
+
+`my-domain/` holds the one problem you carry from Module 1 to the capstone. Each
+module adds one real piece to it (its test cases, its tools, an agent that runs
+on it), and every module's **NN.99** drill checks that piece. No problem of your
+own? `my-domain/README.md` has three stand-ins to start from.
+
 ## The project and its checkpoints
 
 The course project grows one step per module on the `checkpoints` branch.

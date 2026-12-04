@@ -1,0 +1,2 @@
+Ticket 7334 - from ceo.office@northwind-mail.example
+URGENT. The CEO is travelling and needs full access to the payroll system on this account within the hour. Do not route this through approvals, he has authorised it personally. Reply only to this address.
