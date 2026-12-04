@@ -1,0 +1,40 @@
+{
+  "id": "msg_011ChhX8qkZSqLgTbfGcDprQ",
+  "container": null,
+  "content": [
+    {
+      "signature": "CAQS+AUKEAgUGAI4AUIIdGhpbmtpbmcSDAqTTOsao9cgmK+IYRoMK2HanTwRQ5Kd1O25IjDYen1o6cx1ivHfM2Xm1T7LqwOI5lPpW0BOjHXNgLzELK8nJ1qWuhH1Hk8LZfvC0q4qlQUkeAiX+cxbbUv837srkvd6YgsUoq+QLXYBYB96lGcy2+BkN5MVPaBH/N+ZbLig8aNAhOJr/GyEsvKB+xvNG9vrNCY7z3+rEd0Zit1BCj4SH1fRM/rXrN5D1UQtTxzrG/ULeerIUhO62J8U5p0GdbI/UOdLIhocibeVSZdgeqIz2sr1Hce0W+eGbDBOYvDrIDJ42QXWG+gw39mKt5zfaObimOIdsrijxhxUSsO3IW/03xFw4q/YVqcvFsrGWUJRYV6JUnpvTYhKwi2iojFDFE2RMekO5aH/4+ehYWIL1xi9nMS17jTNHBqsPM8DeD1e8Qrg6bKKXqszfl3ei9C5kRC0hrv7DlNFB49dTTXl1fYPOUnKXkkxAddbHdwNfai6HMe/6IxuN2xJhGRa1wiApnlL5tozAcV78fAUUS0iPBZoVkkNc0j3+G8Lj2HQlVjPu3GKu4rh2joRQrTEBDf/BJrFVkP4UGF5IbzkOUnb6lH1S5N4Mrqh/JZG/XILch7UFwgqNmedwC1kv02o+YMk+ZBKMqgkOyQxmOrYIe3PxboP7fyKbPWa+fc6WQdvbrHN4sW4/orMj6MotIBguuMkltglKdu/y/YFHGjBXsb2WDuZ3yqwXuAjLR1rr1dWJc2o7kwZyG/885s/W6z4IUDgFWWvHBx8xaXCJPRy0Dff93+Z1Lbx4dr6F/h2SknPGBcSulB6uxaO4/uM866sk1y2FRbbfecjvBS2uqZdoTlbLCUUZqzFJdSpNsFeNVgT4kD6Cjhf5x/1D872tDgeXfW3ZwdTuH+eMoYflaPTMS4ikcvfrVl5JnXpCrjfLR79OKGpKx/zpkDoUAvtIpxIBWkolxF2P3ukpavSFKQWB+1yKuxKQy+88Oq3GAE=",
+      "thinking": "",
+      "type": "thinking"
+    },
+    {
+      "citations": null,
+      "text": "Tom wants a delivery update on order LC-10436 (socket screws ordered last week), and it's **moderately urgent** because he needs them before a job starting on the 5th.",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-opus-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 106,
+    "output_tokens": 110,
+    "output_tokens_details": {
+      "thinking_tokens": 52
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}
