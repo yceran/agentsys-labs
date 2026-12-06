@@ -42,6 +42,21 @@ def load(root: Path) -> dict[str, str]:
     return env
 
 
+def use(root: Path) -> list[str]:
+    """Put the keys from root/.env into os.environ, for a script you run with
+    plain `python`. A value already in the real environment wins. Returns the
+    names it set (never the values)."""
+    path = root / ".env"
+    if not path.exists():
+        return []
+    set_now = []
+    for key, value in parse(path.read_text(encoding="utf-8")).items():
+        if value and key not in os.environ:
+            os.environ[key] = value
+            set_now.append(key)
+    return sorted(set_now)
+
+
 def key_names(root: Path) -> list[str]:
     """Names (never values) of the keys set in .env, for `lab doctor`."""
     path = root / ".env"

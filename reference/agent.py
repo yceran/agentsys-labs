@@ -205,6 +205,10 @@ def main() -> None:
     p.add_argument("--model")
     p.add_argument("--today", default=str(date.today()), help="the date the agent believes it is")
     a = p.parse_args()
+    import sys                                   # the keys in .env, for `python reference/agent.py`
+    sys.path.insert(0, str(HERE.parent))
+    from lab.envfile import use
+    use(HERE.parent)
     provider = a.provider or ("claude" if os.environ.get("ANTHROPIC_API_KEY") else "gemini")
     run(a.email, provider, a.model or DEFAULT_MODEL[provider], a.today)
 

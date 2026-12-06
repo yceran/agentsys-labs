@@ -44,6 +44,26 @@ class EnvFile(unittest.TestCase):
                                        "D": "plain", "EMPTY": ""})
 
 
+class UseEnv(unittest.TestCase):
+    def test_use_sets_missing_keys_and_real_env_wins(self):
+        from lab.envfile import use
+        with tempfile.TemporaryDirectory() as d:
+            Path(d, ".env").write_text("LAB_T_A=from-file\nLAB_T_B=from-file\nLAB_T_C=\n")
+            os.environ["LAB_T_B"] = "from-env"
+            try:
+                self.assertEqual(use(Path(d)), ["LAB_T_A"])
+                self.assertEqual(os.environ["LAB_T_A"], "from-file")
+                self.assertEqual(os.environ["LAB_T_B"], "from-env")
+                self.assertNotIn("LAB_T_C", os.environ)        # an empty value sets nothing
+            finally:
+                for k in ("LAB_T_A", "LAB_T_B", "LAB_T_C"):
+                    os.environ.pop(k, None)
+
+    def test_reference_agent_reads_dotenv(self):
+        src = (REPO / "reference" / "agent.py").read_text()
+        self.assertIn("use(HERE.parent)", src, "python reference/agent.py must load .env (1.1 runs it that way)")
+
+
 class Drills(unittest.TestCase):
     def test_find_and_resolve(self):
         ids = [d.id for d in all_drills(REPO)]
