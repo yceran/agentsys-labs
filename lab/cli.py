@@ -3,6 +3,7 @@
     lab list                       every drill and whether you have finished it
     lab run 01.03 [--solution]     run a drill's main.py with your .env loaded
     lab check 01.03 [--repeat 5]   run its tests; writes reports/<drill>.json
+    lab check workbench            is your bench ready? (Lesson 1.2)
     lab steps                      the course project's checkpoints
     lab reset <step> [--final]     jump to the start (or end) of a step
     lab pick <step>                apply one step on top of your own work
@@ -17,7 +18,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import __version__, checker, doctor, gitops, lint
+from . import __version__, checker, doctor, gitops, lint, workbench
 from .drills import all_drills, find_root, resolve
 from .envfile import load
 
@@ -44,6 +45,12 @@ def cmd_run(root: Path, args) -> int:
 
 
 def cmd_check(root: Path, args) -> int:
+    if args.drill == "workbench":                   # Lesson 1.2: not a drill, a bench check
+        report = workbench.check(root, timeout=args.timeout)
+        path = checker.write_report(root, report)
+        print(checker.render(report))
+        print(f"Report: {path.relative_to(root)}  (paste it on the lesson page)")
+        return 0 if report["pass_all"] else 1
     drill = resolve(root, args.drill)
     report = checker.check(root, drill, use_solution=args.solution, repeat=args.repeat,
                            timeout=args.timeout)

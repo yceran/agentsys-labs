@@ -100,6 +100,8 @@ def render(report: dict) -> str:
     for t in report["tests"]:
         runs = f" [{t['passed_runs']}/{t['runs']}]" if report["repeats"] > 1 else ""
         lines.append(f"  {SYMBOL[t['status']]:5} {t['test']}{runs}")
+        if t.get("detail"):
+            lines.append(f"        {t['detail']}")
         if t["status"] not in ("passed", "skipped") and t["message"]:
             for m in t["message"].strip().splitlines()[:6]:
                 lines.append(f"        {m}")

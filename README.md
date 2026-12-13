@@ -29,6 +29,17 @@ With [uv](https://docs.astral.sh/uv/) you can also run `uv run lab ...`.
 models through OpenRouter, or local models with [Ollama](https://ollama.com).
 Free tiers change; the course re-checks them each term.
 
+## Your two coding agents (Lesson 1.2)
+
+Part I of the course is done by steering a coding agent, not by typing code.
+
+- **OpenCode** - free and open source. Connect it to a model with `/connect`;
+  a free Gemini API key works, and it is the same key the reference agent uses.
+- **Claude Code** - optional, needs a Claude plan (the free plan does not include it).
+  The course films use it.
+
+    python -m lab check workbench          is your bench ready?
+
 ## The commands
 
     python -m lab list                     every drill and your progress

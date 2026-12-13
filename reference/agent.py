@@ -193,6 +193,9 @@ def run(email_path: Path, provider: str, model: str, today: str) -> Path:
         print(f"\nStopped after {MAX_STEPS} steps without finishing.")
 
     trace.close()
+    (run_dir / "run.json").write_text(json.dumps(
+        {"email": email_path.name, "provider": provider, "model": model, "steps": step,
+         "tokens_in": total_in, "tokens_out": total_out}, indent=2) + "\n")
     print(f"\n{provider}/{model}: {total_in} tokens in, {total_out} out, "
           f"about ${cost(model, total_in, total_out):.4f}. Trace: {run_dir.relative_to(HERE.parent)}")
     return run_dir
