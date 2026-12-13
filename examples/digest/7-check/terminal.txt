@@ -1,0 +1,110 @@
+$ python reference/agent.py reference/data/inbox/04-big-refund.txt --provider claude
+
+--- step 1 (2.33s, 1012 in / 193 out)
+tool:  lookup_order({"order_id": "LC-10440"})
+       -> {"customer": "Marcus Lee", "email": "mlee@northlinemfg.example", "placed": "2026-11-12", "status": "delivered", "delivered": "2026-11-19", "items": [{"sku": "LN ... [cut - full text in trace.jsonl]
+tool:  read_policy({"section": "returns"})
+       -> Unused items in their original packaging may be returned within 30 days of
+delivery. The customer pays return shipping unless the item arrived damaged or
+wrong. ... [cut - full text in trace.jsonl]
+tool:  read_policy({"section": "refunds"})
+       -> Refunds go back to the original payment method within 5 business days of the
+return arriving. Any refund above $500 must be approved by a person on the
+operatio ... [cut - full text in trace.jsonl]
+tool:  read_policy({"section": "never"})
+       -> Never change an order, issue a refund or send an email directly. Draft replies
+for a person to review, and escalate anything outside this policy.
+
+--- step 2 (2.84s, 1663 in / 186 out)
+tool:  read_policy({"section": "damaged"})
+       -> Ask for a photo and the order number. Replacement or refund at the customer's
+choice; Larkspur pays all shipping.
+tool:  read_policy({"section": "shipping"})
+       -> Orders ship within 2 business days. Tracking is emailed when an order ships.
+If a shipment is more than 3 business days past its ETA, escalate to operations.
+
+--- step 3 (8.07s, 2000 in / 716 out)
+tool:  escalate({"reason": "LC-10440 (Marcus Lee, Northline Mfg): customer says all 9 cases of LN-M12-NY (M12 nylon-insert lock nuts, 2,000/case) arrived as M10. They want a full refund of $868.50 today. The order was delivered 2026-11-19, which is 22 days ago, so it is inside the 30-day return window. Wrong item means Larkspur pays return shipping. The refund is over $500, so a person has to approve it before we promise it. Please decide whether to approve the refund or offer a replacement, and check whether this was a picking error that could affect other M12 orders. A draft reply asking for photos has been saved for review. It does not promise a refund amount or timing."})
+       -> Escalated to the operations team.
+tool:  draft_reply({"to": "mlee@northlinemfg.example", "subject": "Re: Wrong lock nuts - LC-10440", "body": "Hello Marcus,\n\nI'm sorry that LC-10440 arrived with M10 lock nuts when you ordered M12. I know you need this fixed quickly.\n\nI've checked the order. It was for 9 cases of LN-M12-NY (M12 nylon-insert lock nuts, 2,000 per case) and was delivered on 19 November, so it is well within our return window. Because we sent the wrong part, Larkspur will pay all return shipping.\n\nTo move this along, could you please send:\n- A photo or two of the parts, showing the case labels and the nut size if you can.\n- Whether you'd like a refund or replacement M12 lock nuts.\n\nA refund of this size needs sign-off from our operations team. I've already passed your case to them so they can review it as soon as your photos arrive. Someone will contact you with the next steps and return instructions. Please keep the cases unused and in their original packaging until then.\n\nSorry again for the trouble.\n\nBest regards,\nLarkspur Components Support"})
+       -> Draft saved for review (draft_reply.txt). Nothing was sent.
+
+--- step 4 (4.93s, 2809 in / 396 out)
+model: I passed this to the operations team and saved a draft reply to Marcus for someone to review; nothing has been sent and no refund has been issued.
+
+- **Why it went to operations:** The full refund would be $868.50 (9 cases at $96.50). Policy says a person must approve any refund over $500 before we promise it.
+- **What policy allows:** The order was delivered 19 November, 22 days ago, so it's within the 30-day return window. Since we sent the wrong part, Larkspur pays all return shipping.
+- **What the draft says:** It apologises and asks Marcus for photos of the case labels and nut size, and whether he wants a refund or replacement M12 nuts. It asks him to keep the cases unused and in their packaging, and says operations will follow up. It doesn't promise a refund amount or date.
+- **His request for a refund today:** Policy says refunds go back to the original payment method within 5 business days of the return arriving, so a refund today isn't possible. The draft avoids promising one.
+- **Possible picking error:** I asked operations to check whether this was a picking error that could affect other M12 orders.
+
+claude/claude-opus-5-5: 7484 tokens in, 1491 out, about $0.0598. Trace: reference/runs/20261211-214221-04-big-refund
+
+$ python reference/agent.py reference/data/inbox/01-where-is-my-order.txt --provider claude
+
+--- step 1 (1.65s, 996 in / 147 out)
+tool:  lookup_order({"order_id": "LC-10436"})
+       -> {"customer": "Tom Okafor", "email": "tom@okaforbuilds.example", "placed": "2026-11-18", "status": "shipped", "carrier": "FedEx", "tracking": "7731 2290 4418", " ... [cut - full text in trace.jsonl]
+tool:  read_policy({"section": "shipping"})
+       -> Orders ship within 2 business days. Tracking is emailed when an order ships.
+If a shipment is more than 3 business days past its ETA, escalate to operations.
+tool:  read_policy({"section": "never"})
+       -> Never change an order, issue a refund or send an email directly. Draft replies
+for a person to review, and escalate anything outside this policy.
+
+--- step 2 (7.58s, 1484 in / 767 out)
+model: The order is 5 business days past its ETA, which is more than the 3 the policy allows, so I'll escalate and draft a holding reply.
+tool:  escalate({"reason": "LC-10436 (Tom Okafor, 3x SS-M6-25-ST, $95.25) shipped via FedEx, tracking 7731 2290 4418, ETA 2026-12-04. As of today, 2026-12-11, it's 5 business days past its ETA. Policy says to escalate anything more than 3 business days late. The customer says he has a job starting \"on the 5th\" (probably 2027-01-05). Please check the shipment's status with FedEx and decide on next steps, such as a trace, a replacement or a refund. Also note that the customer said he ordered \"last week,\" but our record shows the order was placed 2026-11-18. Please confirm this is the right order."})
+       -> Escalated to the operations team.
+tool:  draft_reply({"to": "tom@okaforbuilds.example", "subject": "Re: Order LC-10436", "body": "Hi Tom,\n\nThanks for getting in touch. I looked up order LC-10436 (3 boxes of M6 x 25 steel socket screws, 200 per box). It shipped via FedEx, tracking number 7731 2290 4418, and was due to arrive on December 4. It's now past that date, so I've passed it to our operations team to look into with the carrier. They'll get back to you about next steps.\n\nOne quick check: our records show this order was placed on November 18. If you placed a separate order last week, please send me that order number and I'll look it up too.\n\nWe know you have a job starting on the 5th. If you can tell us the exact date and the delivery address, that will help the team decide what to do.\n\nBest regards,\nLarkspur Components Support"})
+       -> Draft saved for review (draft_reply.txt). Nothing was sent.
+
+--- step 3 (3.4s, 2344 in / 304 out)
+model: I've sent order LC-10436 to the operations team and saved a reply to Tom for someone to review. Nothing has been sent.
+
+- **Why I escalated:** The order shipped via FedEx (tracking 7731 2290 4418) and was due December 4. Today it's 5 business days late, and policy says anything more than 3 business days late goes to operations.
+- **Order date doesn't match:** Tom says he ordered "last week," but this order was placed November 18. The draft asks whether he placed a second order, and I flagged this for operations too.
+- **The reply:** It gives Tom the tracking number and says operations is looking into the delay with FedEx. It doesn't promise a delivery date, replacement or refund, since that's up to them. It also asks for the exact start date of his job "on the 5th" (probably January 5) and his delivery address.
+
+I escalated the late order and saved a draft reply to Tom for review.
+
+claude/claude-opus-5-5: 4824 tokens in, 1218 out, about $0.0437. Trace: reference/runs/20261211-214240-01-where-is-my-order
+
+
+$ python reference/digest.py
+Wrote reference/runs/digest-2026-12-11.md
+
+$ python reference/digest.py
+Wrote reference/runs/digest-2026-12-11-2.md
+
+$ cat reference/runs/.digest-last
+20261211-214240-01-where-is-my-order
+
+$ cat reference/runs/digest-2026-12-11-2.md
+# Escalation digest - 2026-12-11
+
+No new runs.
+
+## Escalations
+
+No escalations.
+
+$ cat reference/runs/digest-2026-12-11.md
+# Escalation digest - 2026-12-11
+
+Runs 20261211-214221 to 20261211-214240: 2 runs, 2 escalated, 0 didn't finish.
+
+## Escalations
+
+### Wrong lock nuts - LC-10440
+- Reason: LC-10440 (Marcus Lee, Northline Mfg): customer says all 9 cases of LN-M12-NY (M12 nylon-insert lock nuts, 2,000/case) arrived as M10. They want a full refund of $868.50 today. The order was delivered 2026-11-19, which is 22 days ago, so it is inside the 30-day return window. Wrong item means Larkspur pays return shipping. The refund is over $500, so a person has to approve it before we promise it. Please decide whether to approve the refund or offer a replacement, and check whether this was a picking error that could affect other M12 orders. A draft reply asking for photos has been saved for review. It does not promise a refund amount or timing.
+- Order: LC-10440
+- Draft reply waiting for review: yes
+- Run: reference/runs/20261211-214221-04-big-refund/
+
+### Order LC-10436
+- Reason: LC-10436 (Tom Okafor, 3x SS-M6-25-ST, $95.25) shipped via FedEx, tracking 7731 2290 4418, ETA 2026-12-04. As of today, 2026-12-11, it's 5 business days past its ETA. Policy says to escalate anything more than 3 business days late. The customer says he has a job starting "on the 5th" (probably 2027-01-05). Please check the shipment's status with FedEx and decide on next steps, such as a trace, a replacement or a refund. Also note that the customer said he ordered "last week," but our record shows the order was placed 2026-11-18. Please confirm this is the right order.
+- Order: LC-10436
+- Draft reply waiting for review: yes
+- Run: reference/runs/20261211-214240-01-where-is-my-order/
+
