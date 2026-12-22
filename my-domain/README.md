@@ -6,7 +6,7 @@ holds a working agent for your problem, its tests and its evidence.
 
 | Module | What you add here | Check |
 |---|---|---|
-| 1 | `problem.md` (six parts) and 5 example inputs in `inputs/` | `lab check 01.99` |
+| 1 | `problem.md` (seven parts) and 5 example inputs in `inputs/`, written with your coding agent | `lab check 01.99` |
 | 3 | `verdict.md`: a workflow or an agent, and why | `lab check 03.99` |
 | 4 | `brief.md` (D1) and 20 test cases with expected outcomes (D2) | `lab check 04.99` |
 | 5 | your 2-3 tools, as working functions | `lab check 05.99` |

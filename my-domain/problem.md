@@ -19,3 +19,6 @@ TODO: the role that does it today, and a rough volume (per day or per week).
 
 ## What a bad job costs
 TODO: money, safety, a missed deadline, an angry customer... be concrete.
+
+## What it must never do
+TODO: the actions an agent doing this job must never take, however the request is worded ("never promise a refund", not "be careful").

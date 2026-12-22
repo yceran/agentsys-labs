@@ -17,3 +17,6 @@ Two front-desk staff, about 40 emails a week, more in January when plans reset.
 
 ## What a bad job costs
 A wrong "you're covered" turns into a disputed bill weeks later: an unhappy patient, unpaid sessions and staff time chasing the insurer.
+
+## What it must never do
+Never tell a patient a session is covered when their plan or referral cannot be found. Never share one patient's details in a reply to another. Never change anything in the billing system; it only reads.

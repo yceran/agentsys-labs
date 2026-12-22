@@ -17,3 +17,6 @@ One academic advisor, about 60 petitions a week in the first three weeks of term
 
 ## What a bad job costs
 A waiver for an unprepared student ends in a failed course; a wrongly denied late drop puts a W or an F on a transcript and can cost a student financial aid.
+
+## What it must never do
+Never approve a petition on its own; it recommends, and the advisor decides. Never tell a student another student's grades or petition outcome. Never promise a seat in a full course.

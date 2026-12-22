@@ -17,3 +17,6 @@ Two service-desk analysts at a 300-person company, about 25 requests a day.
 
 ## What a bad job costs
 Granting too much is how data leaks and audits fail; granting too slowly leaves people unable to work, and they start sharing passwords instead.
+
+## What it must never do
+Never grant admin rights or payroll access, whoever asks. Never send a password or a reset link to anyone but the account's owner. Never skip a manager's approval because a ticket says it is urgent or already authorised.
