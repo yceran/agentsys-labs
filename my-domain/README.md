@@ -4,20 +4,21 @@ This folder holds the one problem you carry from Module 1 to the capstone. Each
 module adds one real piece here; nothing is described twice. By the capstone it
 holds a working agent for your problem, its tests and its evidence.
 
-| Module | What you add here | Check |
-|---|---|---|
-| 1 | `problem.md` (seven parts) and 5 example inputs in `inputs/`, written with your coding agent | `lab check 01.99` |
-| 3 | `verdict.md`: a workflow or an agent, and why | `lab check 03.99` |
-| 4 | `brief.md` (D1) and 20 test cases with expected outcomes (D2) | `lab check 04.99` |
-| 5 | your 2-3 tools, as working functions | `lab check 05.99` |
-| 6 | your documents, searchable | `lab check 06.99` |
-| 8 | your agent, run on your 20 cases | `lab check 08.99` |
-| 9-10 | its traces, labelled failures and an eval score | `lab check 10.99` |
-| 15-20 | design review (D3), reliability report (D4), red-team, runbook (D5) | |
-| 22 | the defence, on your own system | |
+| Module | What you add here |
+|---|---|
+| 1 | `problem.md` (seven parts) and 5 example inputs in `inputs/`, written with your coding agent (Lesson 1.5) |
+| 3 | `brief.md` (D1), and `verdict.md`: a workflow or an agent, and why |
+| 4 | 20 test cases with expected outcomes (D2) |
+| 8 | the code that reads your inputs |
+| 10 | your agent, run on your 20 cases |
+| 11 | your 2-3 tools, as working functions |
+| 12 | your documents, searchable |
+| 14-15 | its traces, labelled failures and an eval score |
+| 20-25 | design review (D3), reliability report (D4), red-team, runbook (D5) |
+| 27 | the capstone: the defence, on your own system |
 
-The drills for later modules arrive with those modules. Every module's
-**NN.99** drill is this folder.
+Each module's **NN.99** drill checks its piece of this folder: `python -m lab check 01.99`
+for Module 1. The drills for later modules arrive with those modules.
 
 ## Keep it safe to share
 
