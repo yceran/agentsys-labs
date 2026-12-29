@@ -7,6 +7,7 @@ holds a working agent for your problem, its tests and its evidence.
 | Module | What you add here |
 |---|---|
 | 1 | `problem.md` (seven parts) and 5 example inputs in `inputs/`, written with your coding agent (Lesson 1.5) |
+| 2 | `AGENTS.md`: what an agent working here must never do, and what to do instead (Lesson 2.2) |
 | 3 | `brief.md` (D1), and `verdict.md`: a workflow or an agent, and why |
 | 4 | 20 test cases with expected outcomes (D2) |
 | 8 | the code that reads your inputs |
