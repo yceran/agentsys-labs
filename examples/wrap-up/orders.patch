@@ -1,0 +1,33 @@
+diff --git a/reference/agent.py b/reference/agent.py
+index 10fb6bb..8007bee 100644
+--- a/reference/agent.py
++++ b/reference/agent.py
+@@ -22,7 +22,7 @@ from pathlib import Path
+ 
+ HERE = Path(__file__).resolve().parent
+ DATA = HERE / "data"
+-MAX_STEPS = 8                      # a hard stop: an agent that loops costs money
++MAX_STEPS = 20                     # a hard stop: an agent that loops costs money
+ 
+ # USD per 1M tokens (input, output). Dated facts - re-check before trusting.
+ PRICES = {
+@@ -203,11 +203,18 @@ def run(email_path: Path, provider: str, model: str, today: str) -> Path:
+ 
+ def main() -> None:
+     p = argparse.ArgumentParser(description="Larkspur reference support agent")
+-    p.add_argument("email", type=Path)
++    p.add_argument("email", type=Path, nargs="?")
++    p.add_argument("--orders", action="store_true", help="print every order: number, date placed, total")
+     p.add_argument("--provider", choices=["claude", "gemini"])
+     p.add_argument("--model")
+     p.add_argument("--today", default=str(date.today()), help="the date the agent believes it is")
+     a = p.parse_args()
++    if a.orders:
++        for number, order in json.loads((HERE / "data" / "orders.json").read_text()).items():
++            print(f"{number}  {order['placed']}  ${order['total']:.2f}")
++        return
++    if a.email is None:
++        p.error("give an email file, or --orders")
+     import sys                                   # the keys in .env, for `python reference/agent.py`
+     sys.path.insert(0, str(HERE.parent))
+     from lab.envfile import use
