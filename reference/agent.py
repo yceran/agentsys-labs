@@ -87,7 +87,7 @@ def run_tool(name: str, args: dict, run_dir: Path) -> str:
         out.write_text(f"To: {args['to']}\nSubject: {args['subject']}\n\n{args['body']}\n")
         return f"Draft saved for review ({out.name}). Nothing was sent."
     if name == "escalate":
-        (run_dir / "escalation.txt").write_text(args["reason"] + "\n")
+        with (run_dir / "escalation.txt").open("a") as f: f.write(args["reason"] + "\n")   # "a" adds. Until 30 Dec 2026, a second reason replaced the first.
         return "Escalated to the operations team."
     return f"Unknown tool {name!r}."
 
